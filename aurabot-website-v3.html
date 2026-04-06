@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AuraBot AI — Intelligent Chatbots for Indian Businesses</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700;800&family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050508;
+  --surface: #0d0d14;
+  --surface2: #12121c;
+  --border: rgba(255,255,255,0.07);
+  --gold: #c9a84c;
+  --gold2: #e8c97a;
+  --gold-dim: rgba(201,168,76,0.1);
+  --text: #f0eee8;
+  --muted: rgba(240,238,232,0.45);
+}
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Bricolage Grotesque', sans-serif;
+  overflow-x: hidden;
+}
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  padding: 20px 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(5,5,8,0.85);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--border);
+  animation: fadeDown 0.8s ease forwards;
+}
+.logo {
+  font-size: 22px; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.nav-links { display: flex; gap: 36px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--gold2); }
+.nav-btn {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000; padding: 10px 24px; border-radius: 100px;
+  font-size: 13px; font-weight: 700; text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.nav-btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(201,168,76,0.3); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 140px 40px 80px;
+  position: relative; overflow: hidden;
+}
+
+/* Grid */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.05) 1px, transparent 1px);
+  background-size: 80px 80px;
+  animation: gridPulse 4s ease-in-out infinite;
+}
+@keyframes gridPulse { 0%,100%{opacity:0.5} 50%{opacity:1} }
+
+/* Rings */
+.ring {
+  position: absolute; border-radius: 50%;
+  border: 1px solid rgba(201,168,76,0.08);
+  left: 50%; top: 50%; transform: translate(-50%,-50%);
+  animation: ringPulse 6s ease-in-out infinite;
+}
+.ring-1 { width: 300px; height: 300px; animation-delay: 0s; }
+.ring-2 { width: 500px; height: 500px; animation-delay: 1.5s; }
+.ring-3 { width: 700px; height: 700px; animation-delay: 3s; }
+.ring-4 { width: 900px; height: 900px; animation-delay: 4.5s; }
+@keyframes ringPulse {
+  0%,100% { opacity: 0.3; transform: translate(-50%,-50%) scale(0.97); }
+  50% { opacity: 1; transform: translate(-50%,-50%) scale(1.03); }
+}
+
+/* Glow orb */
+.hero-orb {
+  position: absolute; width: 600px; height: 400px;
+  background: radial-gradient(ellipse, rgba(201,168,76,0.07) 0%, transparent 70%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation: orbFloat 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes orbFloat { 0%,100%{transform:translate(-50%,-50%) translateY(0)} 50%{transform:translate(-50%,-50%) translateY(-20px)} }
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--gold-dim); border: 1px solid rgba(201,168,76,0.25);
+  border-radius: 100px; padding: 7px 18px;
+  font-size: 12px; font-weight: 600; color: var(--gold2);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  margin-bottom: 32px; position: relative; z-index: 1;
+  animation: fadeUp 0.8s 0.3s ease both;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--gold);
+  animation: dotBlink 2s ease infinite;
+}
+@keyframes dotBlink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.hero h1 {
+  font-size: clamp(52px, 7vw, 96px); font-weight: 800;
+  line-height: 1.0; letter-spacing: -3px; margin-bottom: 28px;
+  position: relative; z-index: 1;
+}
+.hero h1 .line { display: block; animation: fadeUp 0.8s ease both; }
+.hero h1 .line-1 { color: var(--text); animation-delay: 0.5s; }
+.hero h1 .line-2 {
+  animation-delay: 0.7s;
+  background: linear-gradient(90deg, var(--gold2), var(--gold), var(--gold2));
+  background-size: 200%;
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  animation: fadeUp 0.8s 0.7s ease both, shimmer 4s 1.5s linear infinite;
+}
+.hero h1 .line-3 { color: var(--text); animation-delay: 0.9s; }
+@keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+
+.hero-sub {
+  font-size: 18px; color: var(--muted); max-width: 560px;
+  line-height: 1.7; margin: 0 auto 48px;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s 1.1s ease both;
+}
+.hero-actions {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  position: relative; z-index: 1;
+  animation: fadeUp 0.8s 1.3s ease both;
+}
+.btn-gold {
+  background: linear-gradient(135deg, var(--gold), var(--gold2));
+  color: #000; padding: 16px 36px; border-radius: 100px;
+  font-size: 15px; font-weight: 700; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 32px rgba(201,168,76,0.25);
+}
+.btn-gold:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(201,168,76,0.4); }
+.btn-outline {
+  background: transparent; color: var(--text); padding: 16px 36px;
+  border-radius: 100px; font-size: 15px; font-weight: 600;
+  text-decoration: none; border: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.btn-outline:hover { border-color: rgba(201,168,76,0.4); background: var(--gold-dim); transform: translateY(-3px); }
+
+.hero-stats {
+  display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  margin-top: 60px; position: relative; z-index: 1;
+  animation: fadeUp 0.8s 1.5s ease both;
+}
+.stat-pill {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 16px 24px; text-align: center;
+  transition: all 0.3s;
+}
+.stat-pill:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-6px); background: var(--surface2); }
+.stat-num {
+  font-size: 28px; font-weight: 800;
+  background: linear-gradient(135deg, var(--gold2), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* MARQUEE */
+.marquee-wrap {
+  overflow: hidden; padding: 28px 0;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.marquee-inner {
+  display: flex; width: max-content;
+  animation: marqueeScroll 25s linear infinite;
+}
+.marquee-inner:hover { animation-play-state: paused; }
+.m-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 32px; white-space: nowrap;
+  font-size: 14px; font-weight: 600; color: var(--muted);
+}
+.m-dot { color: var(--gold); font-size: 10px; }
+@keyframes marqueeScroll { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* SECTIONS */
+section { padding: 120px 60px; position: relative; z-index: 1; }
+.section-label {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-size: 11px; font-weight: 700; color: var(--gold);
+  text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 20px;
+}
+.section-label::before { content:''; width:28px; height:1px; background:var(--gold); }
+h2 { font-size: clamp(36px,4vw,60px); font-weight:800; letter-spacing:-2px; line-height:1.05; margin-bottom:16px; }
+.section-sub { font-size:17px; color:var(--muted); max-width:500px; line-height:1.7; margin-bottom:64px; }
+
+/* SERVICES */
+.services-section { background: var(--surface); }
+.services-grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 1px; background: var(--border);
+  border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+}
+.service-card {
+  background: var(--surface); padding: 40px;
+  transition: background 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.service-card::before {
+  content:''; position:absolute; top:0; left:-100%; width:100%; height:100%;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,0.04), transparent);
+  transition: left 0.7s;
+}
+.service-card:hover::before { left:100%; }
+.service-card:hover { background: var(--surface2); }
+.svc-num { font-family:'Geist Mono',monospace; font-size:11px; color:var(--gold); opacity:0.6; margin-bottom:20px; }
+.svc-icon { font-size:32px; margin-bottom:16px; display:block; transition:transform 0.3s; }
+.service-card:hover .svc-icon { transform:scale(1.2) rotate(-5deg); }
+.svc-name { font-size:20px; font-weight:700; margin-bottom:10px; }
+.svc-desc { font-size:14px; color:var(--muted); line-height:1.7; }
+.svc-tag {
+  display:inline-block; margin-top:20px;
+  background:var(--gold-dim); border:1px solid rgba(201,168,76,0.2);
+  color:var(--gold2); font-size:12px; font-weight:600;
+  padding:4px 12px; border-radius:100px;
+}
+
+/* HOW */
+.how-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:40px; position:relative; margin-top:64px; }
+.how-grid::before {
+  content:''; position:absolute; top:27px; left:28px; right:28px; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), var(--gold), transparent);
+  opacity:0.15;
+}
+.step-num {
+  width:56px; height:56px; border-radius:50%;
+  border:1px solid rgba(201,168,76,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Geist Mono',monospace; font-size:18px; font-weight:500; color:var(--gold2);
+  background:var(--surface); margin-bottom:24px; position:relative; z-index:1;
+  transition:all 0.3s;
+}
+.how-step:hover .step-num { border-color:var(--gold); background:var(--gold-dim); box-shadow:0 0 20px rgba(201,168,76,0.2); transform:scale(1.1); }
+.step-title { font-size:17px; font-weight:700; margin-bottom:10px; }
+.step-desc { font-size:13px; color:var(--muted); line-height:1.7; }
+
+/* PRICING */
+.pricing-section { background:var(--surface); }
+.pricing-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:64px; }
+.price-card {
+  background:var(--bg); border:1px solid var(--border);
+  border-radius:24px; padding:40px; position:relative; overflow:hidden;
+  transition:transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.price-card::before {
+  content:''; position:absolute; top:0; left:0; right:0; height:1px;
+  background:linear-gradient(90deg, transparent, var(--gold), transparent);
+  opacity:0; transition:opacity 0.3s;
+}
+.price-card:hover { transform:translateY(-8px); border-color:rgba(201,168,76,0.25); box-shadow:0 20px 60px rgba(0,0,0,0.3); }
+.price-card:hover::before { opacity:1; }
+.price-card.featured {
+  background:linear-gradient(160deg, #1a1400, #0a0800);
+  border-color:rgba(201,168,76,0.4); transform:scale(1.03);
+}
+.price-card.featured::before { opacity:1; }
+.price-card.featured:hover { transform:scale(1.03) translateY(-8px); }
+.feat-badge {
+  position:absolute; top:-1px; left:50%; transform:translateX(-50%);
+  background:linear-gradient(135deg, var(--gold), var(--gold2));
+  color:#000; font-size:10px; font-weight:800;
+  padding:5px 16px; border-radius:0 0 12px 12px;
+  letter-spacing:0.1em; text-transform:uppercase; white-space:nowrap;
+}
+.plan-name { font-size:12px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:0.12em; margin-bottom:16px; }
+.plan-price {
+  font-size:48px; font-weight:800; letter-spacing:-2px; line-height:1;
+  background:linear-gradient(135deg, var(--text), var(--muted));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.price-card.featured .plan-price {
+  background:linear-gradient(135deg, var(--gold2), var(--gold));
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+.plan-period { font-size:13px; color:var(--muted); margin:6px 0 28px; }
+.plan-feats { list-style:none; display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+.plan-feats li { font-size:14px; color:var(--muted); display:flex; align-items:center; gap:10px; }
+.plan-feats li::before { content:'✦'; color:var(--gold); font-size:10px; flex-shrink:0; }
+.plan-btn {
+  display:block; text-align:center; padding:14px; border-radius:100px;
+  font-size:14px; font-weight:700; text-decoration:none; transition:all 0.2s;
+}
+.btn-ghost { border:1px solid var(--border); color:var(--text); }
+.btn-ghost:hover { border-color:rgba(201,168,76,0.4); background:var(--gold-dim); }
+.btn-filled {
+  background:linear-gradient(135deg, var(--gold), var(--gold2)); color:#000;
+  box-shadow:0 8px 32px rgba(201,168,76,0.2);
+}
+.btn-filled:hover { box-shadow:0 16px 48px rgba(201,168,76,0.4); transform:translateY(-2px); }
+
+/* TRUST */
+.trust-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:64px; }
+.trust-card {
+  background:var(--surface); border:1px solid var(--border);
+  border-radius:20px; padding:32px; transition:all 0.3s; position:relative; overflow:hidden;
+}
+.trust-card::before {
+  content:'"'; position:absolute; top:12px; right:20px;
+  font-size:80px; font-weight:800; line-height:1; color:var(--gold);
+  opacity:0.06; font-family:Georgia,serif;
+}
+.trust-card:hover { border-color:rgba(201,168,76,0.25); transform:translateY(-6px); }
+.stars { color:var(--gold); font-size:13px; margin-bottom:16px; letter-spacing:3px; }
+.trust-q { font-size:15px; line-height:1.7; color:var(--muted); margin-bottom:24px; }
+.trust-q strong { color:var(--text); }
+.trust-author { display:flex; align-items:center; gap:12px; }
+.trust-av { width:40px; height:40px; border-radius:50%; background:var(--gold-dim); border:1px solid rgba(201,168,76,0.3); display:flex; align-items:center; justify-content:center; font-size:16px; }
+.trust-name { font-size:14px; font-weight:700; }
+.trust-role { font-size:12px; color:var(--muted); }
+
+/* CTA */
+.cta-wrap { padding:0 60px 80px; }
+.cta-box {
+  background:linear-gradient(160deg, #100d00, #0a0800);
+  border:1px solid rgba(201,168,76,0.25); border-radius:32px;
+  padding:100px 60px; text-align:center; position:relative; overflow:hidden;
+}
+.cta-box::before {
+  content:''; position:absolute; inset:0;
+  background:radial-gradient(ellipse 70% 60% at 50% 0%, rgba(201,168,76,0.08), transparent 70%);
+}
+.cta-glow {
+  position:absolute; inset:-1px; border-radius:32px;
+  background:conic-gradient(from var(--angle), transparent 70%, rgba(201,168,76,0.5) 80%, transparent 90%);
+  animation: rotateBorder 4s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; padding:1px;
+}
+@property --angle { syntax:'<angle>'; initial-value:0deg; inherits:false; }
+@keyframes rotateBorder { to { --angle: 360deg; } }
+.cta-box h2 { position:relative; }
+.cta-box p { color:var(--muted); font-size:17px; max-width:480px; margin:16px auto 48px; position:relative; }
+.cta-actions { display:flex; gap:16px; justify-content:center; flex-wrap:wrap; position:relative; }
+
+/* FOOTER */
+footer {
+  padding:40px 60px; border-top:1px solid var(--border);
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;
+}
+.footer-logo { font-size:18px; font-weight:800; background:linear-gradient(135deg, var(--gold2), var(--gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.footer-links { display:flex; gap:28px; }
+.footer-links a { color:var(--muted); text-decoration:none; font-size:13px; transition:color 0.2s; }
+.footer-links a:hover { color:var(--gold2); }
+.footer-copy { font-size:13px; color:var(--muted); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-16px)} to{opacity:1;transform:translateY(0)} }
+
+.reveal { opacity:0; transform:translateY(28px); transition:opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity:1; transform:translateY(0); }
+.d1{transition-delay:0.1s} .d2{transition-delay:0.2s} .d3{transition-delay:0.3s} .d4{transition-delay:0.4s}
+
+/* Floating dots bg */
+.dot { position:fixed; border-radius:50%; background:var(--gold); opacity:0; pointer-events:none; animation:floatDot linear infinite; }
+@keyframes floatDot {
+  0%{transform:translateY(0);opacity:0}
+  10%{opacity:0.4}
+  90%{opacity:0.1}
+  100%{transform:translateY(-100vh);opacity:0}
+}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;} .nav-links{display:none;}
+  section{padding:80px 20px;}
+  .services-grid,.how-grid,.pricing-grid,.trust-grid{grid-template-columns:1fr;}
+  .price-card.featured{transform:none;}
+  .cta-wrap{padding:0 20px 60px;} .cta-box{padding:60px 28px;}
+  footer{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating dots -->
+<div id="dots-container"></div>
+
+<nav>
+  <div class="logo">AuraBot AI</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#trust">Results</a></li>
+  </ul>
+  <a href="#contact" class="nav-btn">Get Free Demo →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="ring ring-1"></div>
+  <div class="ring ring-2"></div>
+  <div class="ring ring-3"></div>
+  <div class="ring ring-4"></div>
+  <div class="hero-orb"></div>
+
+  <div class="hero-badge"><div class="badge-dot"></div>Now Available Across India</div>
+
+  <h1>
+    <span class="line line-1">Your Business.</span>
+    <span class="line line-2">Always Answering.</span>
+    <span class="line line-3">Never Sleeping.</span>
+  </h1>
+
+  <p class="hero-sub">AuraBot builds intelligent AI chatbots for Indian businesses that capture leads, answer queries and book appointments — 24 hours a day, 7 days a week.</p>
+
+  <div class="hero-actions">
+    <a href="#contact" class="btn-gold">Get Free Demo →</a>
+    <a href="#pricing" class="btn-outline">View Pricing</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-pill"><div class="stat-num">24/7</div><div class="stat-label">Always Online</div></div>
+    <div class="stat-pill"><div class="stat-num">&lt;1s</div><div class="stat-label">Response Time</div></div>
+    <div class="stat-pill"><div class="stat-num">3×</div><div class="stat-label">More Leads</div></div>
+    <div class="stat-pill"><div class="stat-num">₹0</div><div class="stat-label">Staff Cost</div></div>
+    <div class="stat-pill"><div class="stat-num">5d</div><div class="stat-label">Delivery</div></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-inner">
+    <div class="m-item"><span class="m-dot">✦</span>IIT-NEET Coaching</div>
+    <div class="m-item"><span class="m-dot">✦</span>Salons & Spas</div>
+    <div class="m-item"><span class="m-dot">✦</span>Real Estate</div>
+    <div class="m-item"><span class="m-dot">✦</span>D2C Brands</div>
+    <div class="m-item"><span class="m-dot">✦</span>Clinics & Hospitals</div>
+    <div class="m-item"><span class="m-dot">✦</span>Online Courses</div>
+    <div class="m-item"><span class="m-dot">✦</span>Restaurants</div>
+    <div class="m-item"><span class="m-dot">✦</span>Law Firms</div>
+    <div class="m-item"><span class="m-dot">✦</span>IIT-NEET Coaching</div>
+    <div class="m-item"><span class="m-dot">✦</span>Salons & Spas</div>
+    <div class="m-item"><span class="m-dot">✦</span>Real Estate</div>
+    <div class="m-item"><span class="m-dot">✦</span>D2C Brands</div>
+    <div class="m-item"><span class="m-dot">✦</span>Clinics & Hospitals</div>
+    <div class="m-item"><span class="m-dot">✦</span>Online Courses</div>
+    <div class="m-item"><span class="m-dot">✦</span>Restaurants</div>
+    <div class="m-item"><span class="m-dot">✦</span>Law Firms</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-label reveal">What We Build</div>
+  <h2 class="reveal">One bot.<br>Infinite conversations.</h2>
+  <p class="section-sub reveal">Custom AI assistants built specifically for your business — not a generic template.</p>
+  <div class="services-grid">
+    <div class="service-card reveal"><div class="svc-num">01 / 06</div><span class="svc-icon">🎓</span><div class="svc-name">Coaching Institutes</div><div class="svc-desc">Handles admissions, fee queries, batch timings and demo class booking round the clock.</div><div class="svc-tag">Starting ₹8,000</div></div>
+    <div class="service-card reveal d1"><div class="svc-num">02 / 06</div><span class="svc-icon">💆</span><div class="svc-name">Salons & Spas</div><div class="svc-desc">Books appointments, answers service queries and sends reminders automatically.</div><div class="svc-tag">Starting ₹6,000</div></div>
+    <div class="service-card reveal d2"><div class="svc-num">03 / 06</div><span class="svc-icon">🏠</span><div class="svc-name">Real Estate</div><div class="svc-desc">Qualifies buyer leads, shares property details and schedules site visits automatically.</div><div class="svc-tag">Starting ₹10,000</div></div>
+    <div class="service-card reveal d1"><div class="svc-num">04 / 06</div><span class="svc-icon">🛒</span><div class="svc-name">D2C Brands</div><div class="svc-desc">Handles order queries, returns and product recommendations on Instagram and WhatsApp 24/7.</div><div class="svc-tag">Starting ₹9,000</div></div>
+    <div class="service-card reveal d2"><div class="svc-num">05 / 06</div><span class="svc-icon">🏥</span><div class="svc-name">Clinics & Hospitals</div><div class="svc-desc">Books doctor appointments, answers health FAQs and manages patient query flow.</div><div class="svc-tag">Starting ₹12,000</div></div>
+    <div class="service-card reveal d3" style="background:var(--gold-dim);border:1px solid rgba(201,168,76,0.12)"><div class="svc-num">06 / 06</div><span class="svc-icon">✦</span><div class="svc-name">Your Business</div><div class="svc-desc">Have a different business? We build custom AI chatbots for any industry. DM us for a free demo first.</div><a href="#contact" style="display:inline-block;margin-top:20px;color:var(--gold2);font-weight:700;font-size:14px;text-decoration:none">Get Custom Quote →</a></div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section id="how">
+  <div class="section-label reveal">The Process</div>
+  <h2 class="reveal">Live in 3–5 days.</h2>
+  <p class="section-sub reveal">We handle everything. You just approve and go live.</p>
+  <div class="how-grid">
+    <div class="how-step reveal"><div class="step-num">01</div><div class="step-title">Free Demo</div><div class="step-desc">We build a working demo chatbot for your business completely free. Zero commitment needed.</div></div>
+    <div class="how-step reveal d1"><div class="step-num">02</div><div class="step-title">Customise</div><div class="step-desc">You share your FAQs, pricing and timings. We train the bot to answer exactly like your business.</div></div>
+    <div class="how-step reveal d2"><div class="step-num">03</div><div class="step-title">Go Live</div><div class="step-desc">We deploy your chatbot on Instagram, website or WhatsApp within 3–5 business days.</div></div>
+    <div class="how-step reveal d3"><div class="step-num">04</div><div class="step-title">We Maintain</div><div class="step-desc">We handle all updates and improvements monthly. You focus on running your business.</div></div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section" id="pricing">
+  <div class="section-label reveal">Pricing</div>
+  <h2 class="reveal">Simple. Transparent.</h2>
+  <p class="section-sub reveal">No hidden charges. No surprises. Just results.</p>
+  <div class="pricing-grid">
+    <div class="price-card reveal"><div class="plan-name">Basic</div><div class="plan-price">₹5,000</div><div class="plan-period">one-time setup fee</div><ul class="plan-feats"><li>AI chatbot setup</li><li>Up to 10 custom FAQs</li><li>Instagram or website embed</li><li>3 day delivery</li><li>1 revision included</li></ul><a href="#contact" class="plan-btn btn-ghost">Get Started</a></div>
+    <div class="price-card featured reveal d1"><div class="feat-badge">Most Popular</div><div class="plan-name">Standard</div><div class="plan-price">₹10,000</div><div class="plan-period">one-time setup fee</div><ul class="plan-feats"><li>Everything in Basic</li><li>Unlimited custom FAQs</li><li>Lead capture (name + phone)</li><li>Appointment booking</li><li>WhatsApp integration</li><li>5 day delivery</li></ul><a href="#contact" class="plan-btn btn-filled">Get Started</a></div>
+    <div class="price-card reveal d2"><div class="plan-name">Premium</div><div class="plan-price">₹15,000</div><div class="plan-period">one-time setup fee</div><ul class="plan-feats"><li>Everything in Standard</li><li>Custom branding and voice</li><li>Multi-language support</li><li>Analytics dashboard</li><li>Priority support</li><li>Maintenance included</li></ul><a href="#contact" class="plan-btn btn-ghost">Get Started</a></div>
+  </div>
+  <p style="text-align:center;margin-top:32px;color:var(--muted);font-size:14px" class="reveal">Monthly maintenance · ₹2,000/month · Cancel anytime</p>
+</section>
+
+<!-- TRUST -->
+<section id="trust">
+  <div class="section-label reveal" style="justify-content:center">Real Results</div>
+  <h2 class="reveal" style="text-align:center">Businesses love AuraBot.</h2>
+  <div class="trust-grid">
+    <div class="trust-card reveal"><div class="stars">★★★★★</div><p class="trust-q">"We were losing students because nobody replied after 10pm. AuraBot handles <strong>all our admission queries automatically now</strong>."</p><div class="trust-author"><div class="trust-av">🎓</div><div><div class="trust-name">Rajesh Kumar</div><div class="trust-role">Director, Apex IIT-NEET Academy</div></div></div></div>
+    <div class="trust-card reveal d1"><div class="stars">★★★★★</div><p class="trust-q">"Our appointment bookings went up 40% in the first month. <strong>We just show up and work.</strong> The bot handles everything."</p><div class="trust-author"><div class="trust-av">💆</div><div><div class="trust-name">Priya Sharma</div><div class="trust-role">Owner, Glow Studio Salon</div></div></div></div>
+    <div class="trust-card reveal d2"><div class="stars">★★★★★</div><p class="trust-q">"The free demo convinced me instantly. <strong>The bot feels exactly like talking to a real person.</strong> Incredible work."</p><div class="trust-author"><div class="trust-av">🏠</div><div><div class="trust-name">Ankit Mehta</div><div class="trust-role">Real Estate Agent, Pune</div></div></div></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-wrap" id="contact">
+  <div class="cta-box reveal">
+    <div class="cta-glow"></div>
+    <h2>Ready to automate<br>your business?</h2>
+    <p>DM us on Instagram for a free demo. We build it first — you love it, then we talk price. Zero risk.</p>
+    <div class="cta-actions">
+      <a href="https://instagram.com/aurabot.in" target="_blank" class="btn-gold">📩 DM @aurabot.in</a>
+      <a href="mailto:hello@aurabot.in" class="btn-outline" style="color:var(--text);border-color:var(--border)">hello@aurabot.in</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">AuraBot AI</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#how">Process</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 AuraBot AI · Built with ❤️ in India</div>
+</footer>
+
+<script>
+// Floating dots
+const container = document.getElementById('dots-container');
+for(let i=0;i<40;i++){
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  const size = Math.random()*2+1;
+  dot.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}vw;
+    bottom:${Math.random()*-20}vh;
+    animation-duration:${Math.random()*15+8}s;
+    animation-delay:${Math.random()*10}s;
+  `;
+  container.appendChild(dot);
+}
+
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'});
+  });
+});
+</script>
+</body>
+</html>
